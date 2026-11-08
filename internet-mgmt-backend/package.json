@@ -1,0 +1,33 @@
+{
+  "name": "internet-management-backend",
+  "version": "1.0.0",
+  "description": "Hotspot/ISP billing backend: MikroTik + M-Pesa Daraja",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.12.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "undici": "^8.12.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.2.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}
