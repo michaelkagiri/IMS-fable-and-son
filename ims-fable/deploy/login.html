@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0; url=https://portal.yourdomain.com/?mac=$(mac)&ip=$(ip)&username=$(username)&password=$(password)">
+    <title>Redirecting to Portal...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #000; color: #fff;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .container { max-width: 400px; }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid #333;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        h1 { font-size: 1.25rem; margin-bottom: 8px; }
+        p { color: #888; font-size: 0.875rem; }
+        a { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h1>Redirecting to Portal...</h1>
+        <p>Please wait while we connect you to the payment portal.</p>
+        <p><a href="https://portal.yourdomain.com/?mac=$(mac)&ip=$(ip)&username=$(username)&password=$(password)">Click here if not redirected</a></p>
+    </div>
+    <script>
+        // Immediate redirect with MAC and IP parameters
+        var portalUrl = "https://portal.yourdomain.com/";
+        var params = "mac=$(mac)&ip=$(ip)";
+        if ("$(username)" && "$(password)") {
+            params += "&username=$(username)&password=$(password)";
+        }
+        window.location.href = portalUrl + "?" + params;
+    </script>
+</body>
+</html>

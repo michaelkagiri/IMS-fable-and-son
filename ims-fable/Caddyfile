@@ -1,0 +1,61 @@
+{
+    # Global options
+    admin off
+    auto_https disable_redirects
+}
+
+# Replace with your actual domain
+portal.yourdomain.com {
+    # Frontend (React SPA)
+    handle_path /* {
+        root * /usr/share/nginx/html
+        try_files {path} /index.html
+        file_server
+    }
+
+    # Backend API
+    handle /api/* {
+        reverse_proxy backend:3000 {
+            header_up Host {host}
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    # Health check (no auth)
+    handle /health {
+        reverse_proxy backend:3000
+    }
+
+    # Security headers
+    header {
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Logging
+    log {
+        output stdout
+        format json
+    }
+}
+
+# API subdomain (optional, for direct API access)
+api.yourdomain.com {
+    reverse_proxy backend:3000 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    header {
+        X-Frame-Options "DENY"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+}

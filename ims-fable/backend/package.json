@@ -1,0 +1,30 @@
+{
+  "name": "internet-mgmt-backend",
+  "version": "1.0.0",
+  "description": "Internet Management System Backend - Hotspot/ISP billing and management",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/index.js",
+    "start": "node --env-file=.env src/index.js",
+    "seed": "node --env-file=.env src/scripts/seed.js",
+    "test": "node --env-file=.env --test src/**/*.test.js",
+    "test:watch": "node --watch --env-file=.env --test src/**/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.0.1",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {}
+}
